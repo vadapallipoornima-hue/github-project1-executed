@@ -1,0 +1,15 @@
+name: pushworkflow
+on:                             # automatically triggers the pipeline
+    push:
+        branches:
+            - main           
+jobs:                           # stages 
+  firstjob:                     # name
+    runs-on: ubuntu-latest      # create agent
+    steps:
+      - name: print greetings   
+        run: echo "Hello, world!"   # executing command
+      - name: print goodbye
+        run: |                      # executing next command
+          echo "this is my 1st github action"
+          echo "workflow executed successfully"
